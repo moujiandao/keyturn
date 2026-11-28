@@ -7,6 +7,7 @@ import { createZelleAdapter } from '@/lib/zelle/adapter'
 import {
   undoZelleEvent,
   resolveZelleEventClient,
+  deleteZelleEventClient,
   deleteZelleAliasClient,
   confirmPartialGroupClient,
   findPartialRentGroups,
@@ -77,6 +78,10 @@ const linkButton = {
   fontWeight: 500,
   cursor: 'pointer',
   fontFamily: 'inherit',
+}
+const dangerLinkButton = {
+  ...linkButton,
+  color: '#dc2626',
 }
 const MATCH_COLOR = { exact: '#047857', short: '#dc2626', over: '#b45309' }
 
@@ -225,6 +230,7 @@ export function useZelleMutations() {
   return {
     undoEvent: (eventId) => undoZelleEvent(adapter, eventId),
     resolveEvent: (payload) => resolveZelleEventClient(adapter, payload),
+    deleteEvent: (eventId) => deleteZelleEventClient(adapter, eventId),
     deleteAlias: (aliasId) => deleteZelleAliasClient(adapter, aliasId),
     confirmPartialGroup: (payload) => confirmPartialGroupClient(adapter, payload),
   }
@@ -260,7 +266,7 @@ function RawEmail({ ev, t }) {
 
 // Bookkeeper ledger for Auto-Posted and History: one compact row per Zelle
 // transfer, amounts right-aligned against the tenant's expected rent.
-function ZelleLedgerTable({ rows, t, lang, filters, setFilters, expandedIds, toggleExpand, busyId, onUndo, showStatus }) {
+function ZelleLedgerTable({ rows, t, lang, filters, setFilters, expandedIds, toggleExpand, busyId, onUndo, onDelete, showStatus }) {
   const monthOptions = ledgerMonthOptions(rows)
   const propertyOptions = ledgerPropertyOptions(rows)
   const activeMonth = filters.month !== 'all' && monthOptions.includes(filters.month) ? filters.month : 'all'
@@ -418,6 +424,11 @@ function ZelleLedgerTable({ rows, t, lang, filters, setFilters, expandedIds, tog
                             <Btn size="sm" variant="secondary" disabled={isBusy} onClick={() => onUndo(ev)}>
                               {isBusy ? t.zelleUndoing : t.zelleUndo}
                             </Btn>
+                          )}
+                          {onDelete && (ev.status === 'ignored' || ev.status === 'acknowledged') && !(ev.postedPaymentIds || []).length && (
+                            <button type="button" style={dangerLinkButton} disabled={isBusy} onClick={() => onDelete(ev)}>
+                              {isBusy ? t.zelleDeleting : t.zelleDelete}
+                            </button>
                           )}
                         </div>
                       </td>
@@ -590,6 +601,21 @@ export function ZelleInboxPanel({ data, t, lang, refresh }) {
       setNotice(t.zelleGroupConfirmed)
     } catch (e) {
       setError(e.message || t.zelleGroupConfirmFailed)
+    }
+    setBusyId(null)
+  }
+
+  const handleDeleteEvent = async (ev) => {
+    if (!window.confirm(t.zelleDeleteConfirm)) return
+    setBusyId(ev.id)
+    setError(null)
+    setNotice(null)
+    try {
+      await mx.deleteEvent(ev.id)
+      await refresh()
+      setNotice(t.zelleDeleteSuccess)
+    } catch (e) {
+      setError(e.message || t.zelleDeleteFailed)
     }
     setBusyId(null)
   }
@@ -780,6 +806,7 @@ export function ZelleInboxPanel({ data, t, lang, refresh }) {
           toggleExpand={toggleExpand}
           busyId={busyId}
           onUndo={handleUndo}
+          onDelete={handleDeleteEvent}
           showStatus={subTab === 'history'}
         />
       ) : (
@@ -1238,6 +1265,17 @@ export function ZelleInboxPanel({ data, t, lang, refresh }) {
                       onClick={() => handleResolve(ev, { action: 'ignore' }, t.zelleResolvedIgnored)}
                     >
                       {t.zelleIgnore}
+                    </Btn>
+
+                    <Btn
+                      size="sm"
+                      variant="ghost"
+                      disabled={isBusy}
+                      onClick={() => handleDeleteEvent(ev)}
+                    >
+                      <span style={{ color: '#dc2626' }}>
+                        {isBusy ? t.zelleDeleting : t.zelleDelete}
+                      </span>
                     </Btn>
                   </div>
                 </div>
