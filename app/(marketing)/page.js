@@ -14,7 +14,6 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Turnover />
       <ZelleSpotlight />
       <section style={{ ...container, paddingTop: 84, textAlign: 'center' }}>
         <h2 style={{ fontSize: 'clamp(1.875rem, 4.2vw, 2.75rem)', letterSpacing: tracking.heading, margin: '0 0 14px' }}>
@@ -90,62 +89,6 @@ function Hero() {
           <Link href="/pricing" className="pm-btn pm-btn-secondary" style={btnStyle('secondary', 'lg')}>See pricing</Link>
         </div>
         <ProductWalkthrough label="Keyturn dashboard walkthrough showing Payments and a Zelle deposit with its rent details." />
-      </div>
-    </section>
-  )
-}
-
-/* ─── How one turnover goes ────────────────────────────────────────────────── */
-const STEPS = [
-  {
-    title: 'Notice arrives',
-    body: 'Enter the move-out date and Unit 4B appears under Unit Transitions with the exact date it comes free.',
-  },
-  {
-    title: 'Nobody incoming yet',
-    body: 'Until someone is booked, the unit carries a red "Need to find new tenant(s)" badge so an empty September cannot sneak up on you.',
-  },
-  {
-    title: 'Lease and housemates',
-    body: 'Upload the signed lease PDF and every housemate is created as a separate tenant with their own rent, each marked "Security Deposit not received" until the funds land.',
-  },
-  {
-    title: 'Clean, then confirm',
-    body: 'The unit shows "Clean unit before Sep 1" and "Gap 12d", and stays on the list until you press "Tenants have moved out" and "Tenants have moved in".',
-  },
-]
-
-function Turnover() {
-  return (
-    <section style={{ padding: '92px 0 0' }}>
-      <div style={container}>
-        <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 48px' }}>
-          <h2 style={{ fontSize: 'clamp(1.875rem, 4.2vw, 2.75rem)', fontWeight: 800, letterSpacing: tracking.heading, margin: '0 0 14px', color: palette.text }}>
-            How one turnover goes
-          </h2>
-          <p style={{ fontSize: '1.125rem', color: palette.textMuted, lineHeight: 1.5, margin: 0 }}>
-            One unit, from the day notice arrives to the day the next tenants get their keys.
-          </p>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 18 }}>
-          {STEPS.map((s, i) => (
-            <div
-              key={s.title}
-              style={{
-                background: palette.surface,
-                border: `1px solid ${palette.border}`,
-                borderRadius: radius.md,
-                padding: '24px 22px',
-              }}
-            >
-              <div style={{ fontSize: '0.8125rem', fontWeight: 750, color: palette.accent, letterSpacing: '0.06em', fontVariantNumeric: 'tabular-nums', marginBottom: 12 }}>
-                {String(i + 1).padStart(2, '0')}
-              </div>
-              <h3 style={{ fontSize: '1.0625rem', fontWeight: 700, letterSpacing: '-0.015em', margin: '0 0 10px', color: palette.text }}>{s.title}</h3>
-              <p style={{ fontSize: '0.9375rem', color: palette.textMuted, lineHeight: 1.55, margin: 0 }}>{s.body}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   )

@@ -10,7 +10,7 @@ export default function ProductWalkthrough({ board = false, label }) {
   useEffect(() => setupWalkthrough(ref.current, board, window), [board])
 
   return (
-    <video ref={ref} className={board ? `${styles.preview} ${styles.board}` : styles.preview} controls muted playsInline loop preload="none"
+    <video ref={ref} className={board ? `${styles.preview} ${styles.board}` : styles.preview} muted playsInline loop disablePictureInPicture disableRemotePlayback
       aria-label={label} />
   )
 }
