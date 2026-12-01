@@ -1,5 +1,7 @@
 import { APP_NAME } from '@/lib/brand'
 import Link from 'next/link'
+import Image from 'next/image'
+import ProductWalkthrough from './product-walkthrough'
 import { palette, container, btnStyle, radius, tracking } from '@/lib/theme'
 
 export const metadata = {
@@ -14,6 +16,15 @@ export default function HomePage() {
       <Hero />
       <Turnover />
       <ZelleSpotlight />
+      <section style={{ ...container, paddingTop: 84, textAlign: 'center' }}>
+        <h2 style={{ fontSize: 'clamp(1.875rem, 4.2vw, 2.75rem)', letterSpacing: tracking.heading, margin: '0 0 14px' }}>
+          Move maintenance requests across the board
+        </h2>
+        <p style={{ color: palette.textMuted, margin: '0 auto 28px', lineHeight: 1.55 }}>
+          Follow a leaking faucet in Unit 4B from New to In Progress to Closed.
+        </p>
+        <ProductWalkthrough board label="Maintenance demo showing a leaking faucet request dragged from New to In Progress and then Closed." />
+      </section>
       <Features />
       <ClosingCta />
     </>
@@ -78,165 +89,9 @@ function Hero() {
           <Link href="/signup" className="pm-btn pm-btn-primary" style={btnStyle('primary', 'lg')}>Start for free</Link>
           <Link href="/pricing" className="pm-btn pm-btn-secondary" style={btnStyle('secondary', 'lg')}>See pricing</Link>
         </div>
-        <ProductMock />
+        <ProductWalkthrough label="Keyturn dashboard walkthrough showing Payments and a Zelle deposit with its rent details." />
       </div>
     </section>
-  )
-}
-
-// Static product preview mirroring the logged-in Redfin-inspired landlord workspace
-// (white left rail with brick-red mark + rose active Dashboard pill over the warm
-// stone canvas), built from pure server markup with no client bundle dependency.
-const MOCK_NAV = ['Dashboard', 'Properties', 'Tenants', 'Payments', 'To Do List', 'Parking', 'Renewals']
-
-const MOCK_STATS = [
-  ['Occupied units', '22 / 26'],
-  ['Move-ins next 30 days', '7'],
-  ['Units to rent out', '3'],
-]
-
-const MOCK_ROWS = [
-  ['Unit 4B', '2 moving out · Aug 31', 'Confirm move-out', palette.accentHover, palette.accentTint],
-  ['Unit 2A', '1 moving in · Oct 3', 'Gap 1mo 12d', '#92400e', '#fef3c7'],
-  ['Unit 7C', '2 moving out · Sep 30', 'Need to find new tenant(s)', '#ffffff', palette.accent],
-]
-
-function ProductMock() {
-  return (
-    <div
-      aria-hidden="true"
-      style={{
-        maxWidth: 980,
-        margin: '0 auto',
-        transform: 'translateY(1px)',
-        borderRadius: `${radius.md}px ${radius.md}px 0 0`,
-        border: `1px solid ${palette.border}`,
-        borderBottom: 'none',
-        background: palette.surface,
-        boxShadow: '0 24px 60px rgba(32,38,42,0.10)',
-        overflow: 'hidden',
-        textAlign: 'left',
-      }}
-    >
-      {/* window chrome */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '11px 16px', background: palette.surface, borderBottom: `1px solid ${palette.border}` }}>
-        {['#ff5f57', '#febc2e', '#28c840'].map((c) => (
-          <span key={c} style={{ width: 10, height: 10, borderRadius: '50%', background: c }} />
-        ))}
-        <span style={{ marginLeft: 12, fontSize: '0.75rem', fontWeight: 500, color: palette.textMuted }}>{APP_NAME} / Dashboard</span>
-      </div>
-      <div style={{ display: 'flex', minHeight: 316 }}>
-        {/* White left rail matching components/sidebar.jsx. `display` is owned by
-            .pm-mock-sidebar in globals.css so the mobile media query hides it below 640px. */}
-        <div
-          className="pm-mock-sidebar"
-          style={{
-            width: 196,
-            flexShrink: 0,
-            background: palette.surface,
-            borderRight: `1px solid ${palette.border}`,
-            padding: '16px 12px',
-            flexDirection: 'column',
-            gap: 3,
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 6px 14px', marginBottom: 4, borderBottom: `1px solid ${palette.borderSoft}` }}>
-            <span
-              style={{
-                width: 26,
-                height: 26,
-                borderRadius: 7,
-                background: palette.accent,
-                color: '#fff',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 10.5 12 3l9 7.5" />
-                <path d="M5 9.5V21h14V9.5" />
-                <path d="M10 21v-6h4v6" />
-              </svg>
-            </span>
-            <span style={{ fontSize: '0.875rem', fontWeight: 800, letterSpacing: tracking.brand, color: palette.text }}>
-              {APP_NAME}
-            </span>
-          </div>
-          {MOCK_NAV.map((label, i) => (
-            <div
-              key={label}
-              style={{
-                fontSize: '0.8125rem',
-                fontWeight: i === 0 ? 700 : 600,
-                color: i === 0 ? palette.accentHover : palette.textMuted,
-                background: i === 0 ? palette.accentTint : 'transparent',
-                padding: '8px 10px',
-                borderRadius: radius.sm,
-              }}
-            >
-              {label}
-            </div>
-          ))}
-        </div>
-        {/* warm stone canvas */}
-        <div style={{ flex: 1, minWidth: 0, padding: 22, background: palette.bg }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginBottom: 16 }}>
-            {MOCK_STATS.map(([label, value]) => (
-              <div
-                key={label}
-                style={{
-                  flex: '1 1 150px',
-                  background: palette.surface,
-                  border: `1px solid ${palette.border}`,
-                  borderRadius: radius.md,
-                  padding: '15px 18px',
-                }}
-              >
-                <div style={{ fontSize: '0.75rem', fontWeight: 500, color: palette.textMuted, marginBottom: 6 }}>{label}</div>
-                <div style={{ fontSize: '1.375rem', fontWeight: 750, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums', color: palette.text }}>{value}</div>
-              </div>
-            ))}
-          </div>
-          <div style={{ background: palette.surface, border: `1px solid ${palette.border}`, borderRadius: radius.md, padding: 18 }}>
-            <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: palette.text, marginBottom: 12 }}>Unit Transitions - Next 6 Months</div>
-            {MOCK_ROWS.map(([unit, detail, status, fg, bg]) => (
-              <div
-                key={unit}
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 8,
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '10px 0',
-                  borderTop: `1px solid ${palette.borderSoft}`,
-                }}
-              >
-                <span style={{ fontSize: '0.8125rem', color: palette.text }}>
-                  <strong style={{ fontWeight: 650 }}>{unit}</strong>
-                  <span style={{ color: palette.textMuted }}> · {detail}</span>
-                </span>
-                <span
-                  style={{
-                    fontSize: '0.75rem',
-                    fontWeight: 650,
-                    color: fg,
-                    background: bg,
-                    padding: '4px 10px',
-                    borderRadius: radius.pill,
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {status}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
   )
 }
 
@@ -351,6 +206,10 @@ function ZelleSpotlight() {
           <p style={{ fontSize: '1.125rem', color: palette.textMuted, lineHeight: 1.55, margin: 0 }}>
             Other property software pushes tenants onto card networks, ACH middlemen, and 5-day payout holds. Keyturn lets tenants keep paying straight to your bank while automating the ledger behind the scenes.
           </p>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: 20, padding: '8px 14px', borderRadius: radius.pill, border: `1px solid ${palette.border}`, background: palette.surface }}>
+            <Image src="/venmo.png" width={65} height={13} alt="Venmo" />
+            <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: palette.textMuted }}>Automation coming soon</span>
+          </div>
         </div>
 
         <div
@@ -401,7 +260,8 @@ function ZelleSpotlight() {
                     }}
                   >
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                      <span>{APP_NAME} + Zelle</span>
+                      <span>{APP_NAME} +</span>
+                      <Image src="/zelle.png" alt="Zelle" width={56} height={24} style={{ objectFit: 'contain' }} />
                       <span
                         style={{
                           fontSize: '0.6875rem',
@@ -521,7 +381,7 @@ const FEATURES = [
     body: 'See every move-in and move-out across a 6-month horizon, with tenant status derived from dates instead of a manual dropdown. Catch vacancy gaps and cleaning windows early, and confirm each turnover yourself.',
   },
   {
-    icon: 'dollar',
+    icon: 'zelle',
     title: 'Chase Zelle rent auto-reconciliation',
     body: 'Forward Chase Zelle deposit emails to reconcile rent automatically. Deterministic matching and 6-gate auto-posting record clear payments with 1-click Undo, while partial, split, or parent payments land in a review inbox.',
   },
@@ -605,10 +465,10 @@ function FeatureCard({ icon, title, body }) {
 // that one lives in property-management-app.jsx, which is 'use client' and would
 // drag the whole dashboard bundle onto this page.
 function FeatureIcon({ name }) {
+  if (name === 'zelle') return <Image src="/zelle.png" width={37} height={16} alt="" />
   const common = { 'aria-hidden': true, width: 21, height: 21, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round' }
   const paths = {
     swap: <><path d="M7 4 3 8l4 4" /><path d="M3 8h13a4 4 0 0 1 0 8h-1" /><path d="m17 20 4-4-4-4" /></>,
-    dollar: <><path d="M12 2v20" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></>,
     trending: <><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></>,
     users: <><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="3.5" /><path d="M17 4.5a3.5 3.5 0 0 1 0 6.8" /><path d="M22 20v-2a4 4 0 0 0-3-3.8" /></>,
     mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,

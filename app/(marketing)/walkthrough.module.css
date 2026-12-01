@@ -1,0 +1,31 @@
+.preview {
+  display: block;
+  width: 100%;
+  max-width: 980px;
+  aspect-ratio: 980 / 410;
+  margin: 0 auto;
+  border: 1px solid #dedfdd;
+  border-radius: 12px 12px 0 0;
+  background: white url('/walkthrough/desktop.webp') center / contain no-repeat;
+  box-shadow: 0 24px 60px rgba(32, 38, 42, 0.1);
+}
+
+@media (max-width: 640px) {
+  .preview {
+    aspect-ratio: 448 / 410;
+    background-image: url('/walkthrough/mobile.webp');
+  }
+}
+
+.board {
+  aspect-ratio: 980 / 330;
+  border-radius: 12px;
+  background-image: url('/walkthrough/board-desktop.webp');
+}
+
+@media (max-width: 640px) {
+  .board {
+    aspect-ratio: 448 / 330;
+    background-image: url('/walkthrough/board-mobile.webp');
+  }
+}
