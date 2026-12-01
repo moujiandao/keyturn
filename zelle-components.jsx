@@ -396,7 +396,7 @@ function ZelleLedgerTable({ rows, t, lang, filters, setFilters, expandedIds, tog
                       <td style={{ ...ledgerTd, whiteSpace: 'nowrap' }}>
                         {r.sentDate ? `${t.zelleSentPrefix} ${fmtDate(r.sentDate)}` : '-'}
                       </td>
-                      <td style={{ ...ledgerTd, maxWidth: 200, overflowWrap: 'anywhere' }}>
+                      <td style={{ ...ledgerTd, minWidth: '12rem', overflowWrap: 'anywhere' }}>
                         {r.memo ? r.memo : <span style={{ color: '#9ca3af' }}>{t.zelleNoMemo}</span>}
                       </td>
                       <td style={ledgerAmountCell}>
