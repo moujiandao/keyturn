@@ -3762,9 +3762,9 @@ export const MaintenancePage = ({ data, setData, t, refresh, user }) => {
     <div>
       <PageHeader title={t.maintTitle} subtitle={t.maintSubtitle(visibleMaintenance.filter(m => maintStatus.isOpen(m.status)).length)} action={<Btn icon="plus" onClick={() => { resetModal(); setShowModal(true); }}>{t.maintNewRequest}</Btn>} />
 
-      {/* Kanban board */}
+      {/* Stretch the columns so empty space beside longer lists accepts drops. */}
       <DndContext sensors={sensors} onDragEnd={onDragEnd}>
-        <div style={{ display: "flex", gap: 16, alignItems: "flex-start", overflowX: "auto", paddingBottom: 8 }}>
+        <div style={{ display: "flex", gap: 16, alignItems: "stretch", overflowX: "auto", paddingBottom: 8 }}>
           {TODO_COLUMNS.map(col => {
             const cards = visibleMaintenance.filter(m => todoColumnOf(m.status) === col.key);
             return (
