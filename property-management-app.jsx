@@ -185,10 +185,10 @@ export const Modal = ({ title, onClose, closeLabel, children, wide }) => (
   </div>
 );
 
-export const Inp = ({ label, value, onChange, type = "text", placeholder, readOnly }) => (
+export const Inp = ({ label, value, onChange, type = "text", step, placeholder, readOnly }) => (
   <div style={{ marginBottom: 16 }}>
     {label && <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, color: "#374151", marginBottom: 6 }}>{label}</label>}
-    <input type={type} value={value} onChange={e => onChange && onChange(e.target.value)} placeholder={placeholder} readOnly={readOnly}
+    <input type={type} step={step} value={value} onChange={e => onChange && onChange(e.target.value)} placeholder={placeholder} readOnly={readOnly}
       style={{ width: "100%", padding: "10px 14px", border: `1px solid ${theme.border}`, borderRadius: 8, fontSize: "0.875rem", color: theme.text, background: readOnly ? theme.bgSubtle : theme.bg, boxSizing: "border-box", outline: "none", fontFamily: "inherit" }} />
   </div>
 );
@@ -1596,7 +1596,7 @@ export const TenantsPage = ({ data, setData, t, refresh, user }) => {
                 );
               })()}
             </div>
-            <Inp label={t.monthlyPaymentLabel} value={editForm.monthlyRent} onChange={v => setEF("monthlyRent",v)} type="number" placeholder="0" />
+            <Inp label={t.monthlyPaymentLabel} value={editForm.monthlyRent} onChange={v => setEF("monthlyRent",v)} type="number" step="0.01" placeholder="0" />
             <DerivedStatusField moveInDate={editForm.moveInDate} moveOutDate={editForm.moveOutDate} t={t} />
             <Inp label={t.zelleNameLabel} value={editForm.zelleName} onChange={v => setEF("zelleName",v)} placeholder={t.zelleNamePlaceholder} />
             <Inp label={t.moveInDate} value={editForm.moveInDate} onChange={v => setEF("moveInDate",v)} type="date" />
@@ -1840,7 +1840,7 @@ export const ContractsPage = ({ data, t, refresh, user }) => {
             </div>
             <Sel label={t.navProperties} value={editForm.propertyId} onChange={v => setEF("propertyId",v)} options={[{value:"",label:t.selectProperty},...data.properties.map(p => ({value:p.id,label:p.address}))]} />
             <Inp label={t.unit} value={editForm.unit} onChange={v => setEF("unit",v)} />
-            <Inp label={t.monthlyRent} value={editForm.rentAmount} onChange={v => setEF("rentAmount",v)} type="number" />
+            <Inp label={t.monthlyRent} value={editForm.rentAmount} onChange={v => setEF("rentAmount",v)} type="number" step="0.01" />
             <Inp label={t.startDate} value={editForm.startDate} onChange={v => setEF("startDate",v)} type="date" />
             <Inp label={t.endDate} value={editForm.endDate} onChange={v => setEF("endDate",v)} type="date" />
             <Inp label={t.dueDayLabel} value={editForm.dueDay} onChange={v => setEF("dueDay",v)} type="number" />
@@ -1989,7 +1989,7 @@ export const ContractsPage = ({ data, t, refresh, user }) => {
             </div>
             <Sel label={t.navProperties} value={form.propertyId} onChange={v => setF("propertyId",v)} options={[{value:"",label:t.selectProperty},...data.properties.map(p => ({value:p.id,label:p.address}))]} />
             <Inp label={t.unit} value={form.unit} onChange={v => setF("unit",v)} placeholder="Unit A" />
-            <Inp label={t.monthlyRent} value={form.rentAmount} onChange={v => setF("rentAmount",v)} type="number" />
+            <Inp label={t.monthlyRent} value={form.rentAmount} onChange={v => setF("rentAmount",v)} type="number" step="0.01" />
             <Inp label={t.startDate} value={form.startDate} onChange={v => setF("startDate",v)} type="date" />
             <Inp label={t.endDate} value={form.endDate} onChange={v => setF("endDate",v)} type="date" />
             <Inp label={t.dueDayLabel} value={form.dueDay} onChange={v => setF("dueDay",v)} type="number" />
@@ -3085,7 +3085,7 @@ export const PaymentsPage = ({ data, t, refresh, zelleInbox = null }) => {
 
       {editPay && (
         <Modal title={t.payEditTitle} onClose={() => setEditPay(null)}>
-          <Inp label={t.payAmount} value={payForm.amount} onChange={v => setPF("amount", v)} type="number" placeholder="0" />
+          <Inp label={t.payAmount} value={payForm.amount} onChange={v => setPF("amount", v)} type="number" step="0.01" placeholder="0" />
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
             <Inp label={t.payDueDate} value={payForm.dueDate} onChange={v => setPF("dueDate", v)} type="date" />
             <Inp label={t.payPaidDate} value={payForm.paidDate} onChange={v => setPF("paidDate", v)} type="date" />

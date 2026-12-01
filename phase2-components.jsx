@@ -323,7 +323,7 @@ export const PropertyDetailPage = ({ data, setData, refresh, user, t, propertyId
             label={t.unitRentLabel}
             value={form.monthlyRent}
             onChange={v => setF("monthlyRent", v)}
-            type="number"
+            type="number" step="0.01"
             placeholder={t.unitRentPlaceholder}
           />
           {/* No Status field: occupancy is derived from the unit's tenants on
@@ -1079,7 +1079,7 @@ export const TenantContactPage = ({ data, setData, refresh, user, t, tenantId, o
                 <Inp label="Move-in Date" value={form.moveInDate} onChange={v => setF("moveInDate", v)} type="date" />
                 <Inp label="Move-out Date" value={form.moveOutDate} onChange={v => setF("moveOutDate", v)} type="date" />
               </div>
-              <Inp label="Monthly Rent ($)" value={form.monthlyRent} onChange={v => setF("monthlyRent", v)} type="number" placeholder="e.g. 1500" />
+              <Inp label={t.unitRentLabel} value={form.monthlyRent} onChange={v => setF("monthlyRent", v)} type="number" step="0.01" placeholder={t.unitRentPlaceholder} />
               <Inp label="Security Deposit ($)" value={form.securityDeposit} onChange={v => setF("securityDeposit", v)} type="number" placeholder="e.g. 1500" />
               <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.8125rem", fontWeight: 600, color: "#374151", marginTop: 4 }}>
                 <input type="checkbox" checked={!!form.securityDepositRefunded} onChange={e => setF("securityDepositRefunded", e.target.checked)} style={{ width: 16, height: 16, cursor: "pointer" }} />
