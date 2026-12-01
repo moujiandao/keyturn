@@ -371,29 +371,11 @@ function ZelleSpotlight() {
 }
 
 /* ─── Features ─────────────────────────────────────────────────────────────── */
-// Ordered to lead with Unit Transitions and derived status, followed by shipped
-// financial, lease, automation, and bilingual operations workflows.
-// Deliberately absent: tenant ACH bank collection and automated /settings/reminders cron.
 const FEATURES = [
-  {
-    icon: 'swap',
-    title: 'Unit Transitions & human confirmation',
-    body: 'See every move-in and move-out across a 6-month horizon, with tenant status derived from dates instead of a manual dropdown. Catch vacancy gaps and cleaning windows early, and confirm each turnover yourself.',
-  },
-  {
-    icon: 'zelle',
-    title: 'Chase Zelle rent auto-reconciliation',
-    body: 'Forward Chase Zelle deposit emails to reconcile rent automatically. Deterministic matching and 6-gate auto-posting record clear payments with 1-click Undo, while partial, split, or parent payments land in a review inbox.',
-  },
   {
     icon: 'trending',
     title: 'Rent Increase Manager & printable notices',
     body: 'Track multi-year unit rent history with year-over-year comparison in one grid, then generate editable, print-ready rent increase notice letters straight from the same unit record.',
-  },
-  {
-    icon: 'users',
-    title: 'AI lease parsing & housemate splits',
-    body: 'Upload a signed lease PDF to create separate housemate records with individual rents inside a shared unit. Security deposits stay flagged until received, and move-out refunds are tracked on the way out.',
   },
   {
     icon: 'mail',
@@ -401,9 +383,9 @@ const FEATURES = [
     body: 'Trigger emails a chosen number of days before or after move-in, move-out, lease end, or rent due dates. Hold batches for human review before sending, with idempotent delivery so no tenant is emailed twice.',
   },
   {
-    icon: 'wrench',
-    title: 'Bilingual maintenance board & parking lot map',
-    body: 'Track tenant maintenance requests on an EN / 中文 kanban board with automatic translation, alongside an interactive parking lot diagram for tenant and market parking leases.',
+    icon: 'swap',
+    title: 'Unit Transitions & human confirmation',
+    body: 'See every move-in and move-out across a 6-month horizon, with tenant status derived from dates instead of a manual dropdown. Catch vacancy gaps and cleaning windows early, and confirm each turnover yourself.',
   },
 ]
 
@@ -465,14 +447,11 @@ function FeatureCard({ icon, title, body }) {
 // that one lives in property-management-app.jsx, which is 'use client' and would
 // drag the whole dashboard bundle onto this page.
 function FeatureIcon({ name }) {
-  if (name === 'zelle') return <Image src="/zelle.png" width={37} height={16} alt="" />
   const common = { 'aria-hidden': true, width: 21, height: 21, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round' }
   const paths = {
     swap: <><path d="M7 4 3 8l4 4" /><path d="M3 8h13a4 4 0 0 1 0 8h-1" /><path d="m17 20 4-4-4-4" /></>,
     trending: <><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></>,
-    users: <><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="3.5" /><path d="M17 4.5a3.5 3.5 0 0 1 0 6.8" /><path d="M22 20v-2a4 4 0 0 0-3-3.8" /></>,
     mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
-    wrench: <path d="M14.7 6.3a4 4 0 0 0 5 5l-9 9a2.83 2.83 0 1 1-4-4l9-9a4 4 0 0 0-1-1z" />,
   }
   return <svg {...common}>{paths[name]}</svg>
 }
