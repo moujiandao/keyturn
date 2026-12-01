@@ -2577,7 +2577,7 @@ export const ParkingPage = ({ data, t, refresh, user }) => {
 const PAYMENT_PAGE_SIZE = 25;
 
 export const PaymentsPage = ({ data, t, refresh, zelleInbox = null }) => {
-  const [activeTab, setActiveTab] = useState("tracker");
+  const [activeTab, setActiveTab] = useState(zelleInbox ? "zelle" : "tracker");
   const pendingZelleCount = (data.zelleEvents || []).filter(ev => ev.status === "needs_review").length;
 
   // 3-month window: previous, current, next month
@@ -2867,21 +2867,9 @@ export const PaymentsPage = ({ data, t, refresh, zelleInbox = null }) => {
 
   return (
     <div>
-      <PageHeader title={t.payTitle} subtitle={t.paySubtitleTracker} />
+      <PageHeader title={t.payTitle} subtitle={activeTab === "zelle" && zelleInbox ? t.paySubtitleInbox : t.paySubtitleTracker} />
       {zelleInbox && (
         <div style={{ display: "flex", gap: 8, marginBottom: 18, borderBottom: `1px solid ${theme.border}`, paddingBottom: 12 }}>
-          <button
-            type="button"
-            onClick={() => setActiveTab("tracker")}
-            style={{
-              minHeight: 44, padding: "8px 16px", borderRadius: 9, border: "none",
-              background: activeTab === "tracker" ? "#111111" : "transparent",
-              color: activeTab === "tracker" ? "#fff" : "#6b7280",
-              fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
-            }}
-          >
-            {t.zelleTabTracker}
-          </button>
           <button
             type="button"
             onClick={() => setActiveTab("zelle")}
@@ -2899,6 +2887,18 @@ export const PaymentsPage = ({ data, t, refresh, zelleInbox = null }) => {
                 {pendingZelleCount}
               </span>
             )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("tracker")}
+            style={{
+              minHeight: 44, padding: "8px 16px", borderRadius: 9, border: "none",
+              background: activeTab === "tracker" ? "#111111" : "transparent",
+              color: activeTab === "tracker" ? "#fff" : "#6b7280",
+              fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
+            }}
+          >
+            {t.zelleTabTracker}
           </button>
         </div>
       )}

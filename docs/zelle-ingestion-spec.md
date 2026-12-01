@@ -180,8 +180,8 @@ If **any** gate fails, the event is stored as `needs_review` with a clear `match
 
 ## 7. UI Surface and Integration Points
 
-- **Location:** Add a **Zelle Inbox** tab inside the existing `/payments` page (alongside the Month Grid and Payment History), plus a compact pending-review badge count. Keeping it under `/payments` avoids a new top-level sidebar route and `APP_PREFIXES` entry while keeping reconciliation right next to the month grid.
-- **Tabs inside Zelle Inbox:** `Needs Review` (default), `Auto-Posted` (with 1-click Undo), and `History` (`confirmed`, `linked`, `acknowledged`, `ignored`).
+- Payments opens to **Zelle Inbox**, followed by **Payment Tracker**. The inbox badge counts events needing review.
+- The Zelle Inbox has three tabs. `Needs Review` opens by default. `History` combines auto-posted, confirmed, linked, acknowledged, and ignored events. Auto-posted rows retain Undo. `Saved Payers` lists saved payer aliases.
 - **Dashboard load & store:** Load `zelleEvents` and `zellePayerAliases` in `lib/dashboard/load.js` (RLS-protected anon client) and expose mutations through `useZelleMutations()` following Keyturn's seamed entity pattern.
 - **Translations:** Add all landlord-visible labels, statuses, match-reason badges, modal strings, and toasts to both `T.en` and `T.zh` in `lib/i18n/strings.js`.
 

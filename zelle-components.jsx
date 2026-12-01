@@ -13,7 +13,7 @@ import {
   findPartialRentGroups,
 } from '@/lib/zelle/core'
 import { expectedMonthlyRent } from '@/lib/zelle/matcher'
-import { isZellePending, isZelleAutoPosted, isZelleResolved, ZELLE_CATEGORIES } from '@/lib/zelle/status'
+import { isZellePending, isZelleHistory, ZELLE_CATEGORIES } from '@/lib/zelle/status'
 import {
   buildLedgerRows,
   filterLedgerRows,
@@ -264,9 +264,9 @@ function RawEmail({ ev, t }) {
   )
 }
 
-// Bookkeeper ledger for Auto-Posted and History: one compact row per Zelle
+// Bookkeeper ledger for History: one compact row per Zelle
 // transfer, amounts right-aligned against the tenant's expected rent.
-function ZelleLedgerTable({ rows, t, lang, filters, setFilters, expandedIds, toggleExpand, busyId, onUndo, onDelete, showStatus }) {
+function ZelleLedgerTable({ rows, t, lang, filters, setFilters, expandedIds, toggleExpand, busyId, onUndo, onDelete }) {
   const monthOptions = ledgerMonthOptions(rows)
   const propertyOptions = ledgerPropertyOptions(rows)
   const activeMonth = filters.month !== 'all' && monthOptions.includes(filters.month) ? filters.month : 'all'
@@ -413,7 +413,7 @@ function ZelleLedgerTable({ rows, t, lang, filters, setFilters, expandedIds, tog
                           )}
                           <span style={{ fontSize: '0.75rem', color: '#6b7280' }}>{t[`zelleCat_${r.category}`] || r.category}</span>
                         </div>
-                        {showStatus && <div style={ledgerMuted}>{t[`zelleStatus_${r.status}`] || r.status}</div>}
+                        <div style={ledgerMuted}>{t[`zelleStatus_${r.status}`] || r.status}</div>
                       </td>
                       <td style={{ ...ledgerTd, textAlign: 'right', whiteSpace: 'nowrap' }}>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
@@ -495,8 +495,7 @@ export function ZelleInboxPanel({ data, t, lang, refresh }) {
   const sharedContracts = contracts.filter((c) => (c.tenantIds || []).length >= 2)
 
   const pendingEvents = events.filter(isZellePending)
-  const autoPostedEvents = events.filter(isZelleAutoPosted)
-  const historyEvents = events.filter(isZelleResolved)
+  const historyEvents = events.filter(isZelleHistory)
 
   const partialGroups = findPartialRentGroups({
     events: pendingEvents,
@@ -504,12 +503,7 @@ export function ZelleInboxPanel({ data, t, lang, refresh }) {
     parkingLeases,
   })
 
-  const visibleEvents =
-    subTab === 'needs_review'
-      ? pendingEvents
-      : subTab === 'auto_posted'
-        ? autoPostedEvents
-        : historyEvents
+  const visibleEvents = subTab === 'needs_review' ? pendingEvents : historyEvents
 
   const buildSplitMapForContract = (contractId) => {
     const contract = contractsById.get(contractId)
@@ -636,17 +630,11 @@ export function ZelleInboxPanel({ data, t, lang, refresh }) {
 
   const subTabs = [
     { key: 'needs_review', label: t.zelleSubNeedsReview, count: pendingEvents.length },
-    { key: 'auto_posted', label: t.zelleSubAutoPosted, count: autoPostedEvents.length },
     { key: 'history', label: t.zelleSubHistory, count: historyEvents.length },
     { key: 'aliases', label: t.zelleSubAliases, count: aliases.length },
   ]
 
-  const emptyMessage =
-    subTab === 'needs_review'
-      ? t.zelleNoNeedsReview
-      : subTab === 'auto_posted'
-        ? t.zelleNoAutoPosted
-        : t.zelleNoHistory
+  const emptyMessage = subTab === 'needs_review' ? t.zelleNoNeedsReview : t.zelleNoHistory
 
   const contractLabel = (c) => {
     const names = (c.tenantIds || [])
@@ -788,7 +776,7 @@ export function ZelleInboxPanel({ data, t, lang, refresh }) {
         )
       ) : visibleEvents.length === 0 ? (
         <div style={emptyBox}>{emptyMessage}</div>
-      ) : subTab === 'auto_posted' || subTab === 'history' ? (
+      ) : subTab === 'history' ? (
         <ZelleLedgerTable
           rows={buildLedgerRows({
             events: visibleEvents,
@@ -807,7 +795,6 @@ export function ZelleInboxPanel({ data, t, lang, refresh }) {
           busyId={busyId}
           onUndo={handleUndo}
           onDelete={handleDeleteEvent}
-          showStatus={subTab === 'history'}
         />
       ) : (
         visibleEvents.map((ev) => {
