@@ -3,6 +3,8 @@ import { Fragment, useState } from 'react'
 import { Btn, Icon } from './property-management-app'
 import { fmt, fmtDate } from '@/lib/format'
 import { isPaidRent } from '@/lib/payments/status'
+import { STORAGE_KEYS, writeStorage } from '@/lib/storage'
+import { readLedgerFilters } from '@/lib/zelle/ledger-preferences'
 import { createZelleAdapter } from '@/lib/zelle/adapter'
 import {
   undoZelleEvent,
@@ -463,14 +465,20 @@ function ZelleLedgerTable({ rows, t, lang, filters, setFilters, expandedIds, tog
   )
 }
 
-export function ZelleInboxPanel({ data, t, lang, refresh }) {
+export function ZelleInboxPanel({ data, t, lang, refresh, user }) {
   const [subTab, setSubTab] = useState('needs_review')
   const [expandedIds, setExpandedIds] = useState({})
   const [drafts, setDrafts] = useState({})
   const [busyId, setBusyId] = useState(null)
   const [error, setError] = useState(null)
   const [notice, setNotice] = useState(null)
-  const [ledgerFilters, setLedgerFilters] = useState({ month: 'all', propertyId: 'all', match: 'all', query: '' })
+  const filterStorage = STORAGE_KEYS.zelleHistoryFilters(user?.id, user?.authId)
+  const [ledgerFilters, setLedgerFilters] = useState(() => readLedgerFilters(filterStorage))
+
+  function updateLedgerFilters(filters) {
+    setLedgerFilters(filters)
+    writeStorage(filterStorage, JSON.stringify(filters))
+  }
 
   const mx = useZelleMutations()
   const events = data.zelleEvents || []
@@ -789,7 +797,7 @@ export function ZelleInboxPanel({ data, t, lang, refresh }) {
           t={t}
           lang={lang}
           filters={ledgerFilters}
-          setFilters={setLedgerFilters}
+          setFilters={updateLedgerFilters}
           expandedIds={expandedIds}
           toggleExpand={toggleExpand}
           busyId={busyId}

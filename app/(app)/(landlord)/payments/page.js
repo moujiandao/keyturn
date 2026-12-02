@@ -5,5 +5,6 @@ import { useLandlordPageProps } from '@/components/route-props'
 
 export default function Page() {
   const props = useLandlordPageProps()
-  return <PaymentsPage {...props} zelleInbox={<ZelleInboxPanel {...props} />} />
+  const inboxKey = `${props.user.id}:${props.user.authId}`
+  return <PaymentsPage {...props} zelleInbox={<ZelleInboxPanel key={inboxKey} {...props} />} />
 }
