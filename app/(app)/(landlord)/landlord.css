@@ -165,7 +165,26 @@
   background: var(--ld-subtle);
 }
 
-.landlord-nav-link[aria-current] {
+.landlord-nav-disclosure {
+  cursor: pointer;
+}
+
+.landlord-nav-disclosure::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-inline: 4px 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+details[open] > .landlord-nav-disclosure::before {
+  transform: rotate(45deg);
+}
+
+.landlord-nav-link[aria-current],
+details:not([open]):has(.landlord-nav-link[aria-current]) > .landlord-nav-disclosure {
   color: var(--ld-accent-hover);
   background: var(--ld-accent-tint);
   font-weight: 750;

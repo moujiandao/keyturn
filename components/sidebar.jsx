@@ -36,7 +36,7 @@ const navStyles = {
   singleLine: { display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
 }
 
-function LandlordSidebar({ user, lang, setLang, t, primary, secondary, activeHref, pathname, logout }) {
+function LandlordSidebar({ user, lang, setLang, t, primary, parking, secondary, activeHref, pathname, logout }) {
   const [open, setOpen] = useState(false)
   const menu = useRef(null)
   const initials = (user.name || user.email || '?').trim().split(/\s+/).slice(0, 2)
@@ -99,7 +99,15 @@ function LandlordSidebar({ user, lang, setLang, t, primary, secondary, activeHre
         <div id="landlord-navigation" className="landlord-navigation" style={navStyles.body} data-open={open}>
           <nav aria-label={t.navOpenMenu} style={navStyles.nav}>
             <div style={navStyles.group}>{primary.map(renderLink)}</div>
-            <div style={navStyles.secondary}>{secondary.map(renderLink)}</div>
+            <div style={navStyles.secondary}>
+              {renderLink(parking)}
+              <details>
+                <summary className="landlord-nav-link landlord-nav-disclosure" style={navStyles.link}>
+                  {t.navMore}
+                </summary>
+                <div style={navStyles.group}>{secondary.map(renderLink)}</div>
+              </details>
+            </div>
           </nav>
           <div style={navStyles.account}>
             <div className="landlord-language" style={navStyles.language} role="group" aria-label={t.langLabel}>
@@ -139,8 +147,8 @@ export function Sidebar() {
     { href: routes.payments(),    label: t.navPayments,   icon: "dollar" },
     { href: routes.maintenance(), label: t.navTodo,       icon: "wrench" },
   ]
+  const parking = { href: routes.parking(), label: t.navParking, icon: "car" }
   const landlordBottomNav = [
-    { href: routes.parking(),          label: t.navParking,          icon: "car" },
     { href: routes.leases(),           label: t.navLeases,           icon: "file" },
     { href: routes.renewals(),         label: t.navRenewals,         icon: "file" },
     { href: routes.email(),            label: t.navEmailAutomation,  icon: "mail" },
@@ -159,7 +167,7 @@ export function Sidebar() {
 
   const isLandlord = user.role === "landlord"
   const nav = isLandlord ? landlordNav : tenantNav
-  const bottomNav = isLandlord ? landlordBottomNav : []
+  const bottomNav = isLandlord ? [parking, ...landlordBottomNav] : []
 
   // Light the item whose href is the LONGEST prefix of the current path, rather
   // than every item that happens to be a prefix. Two cases depend on it:
@@ -199,7 +207,7 @@ export function Sidebar() {
 
   if (isLandlord) {
     return <LandlordSidebar user={user} lang={lang} setLang={setLang} t={t}
-      primary={nav} secondary={bottomNav} activeHref={activeHref} pathname={pathname} logout={logout} />
+      primary={nav} parking={parking} secondary={landlordBottomNav} activeHref={activeHref} pathname={pathname} logout={logout} />
   }
 
   return (
