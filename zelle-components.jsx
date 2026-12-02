@@ -466,7 +466,7 @@ function ZelleLedgerTable({ rows, t, lang, filters, setFilters, expandedIds, tog
 }
 
 export function ZelleInboxPanel({ data, t, lang, refresh, user }) {
-  const [subTab, setSubTab] = useState('needs_review')
+  const [subTab, setSubTab] = useState('history')
   const [expandedIds, setExpandedIds] = useState({})
   const [drafts, setDrafts] = useState({})
   const [busyId, setBusyId] = useState(null)
