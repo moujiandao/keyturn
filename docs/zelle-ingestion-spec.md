@@ -162,9 +162,7 @@ Priority order for payer lookup (normalized name):
 1. `parse_source === 'rules'` and `direction === 'received'` and `amount > 0`.
 2. `category === 'rent'`.
 3. Payer resolves unambiguously to exactly one active production-property tenant (or one explicitly aliased `contract_id`).
-4. Amount equals expected rent:
-   - Single tenant: `amount === tenant.monthlyRent` (exact, non-zero).
-   - Contract alias: `amount === sum(active contract tenants' monthlyRent)` (exact, non-zero).
+4. The transfer is within $1.00 (inclusive) of positive expected rent, including active parking. For a contract alias, compare against the combined rent once. Post the actual transfer amount, split proportionally by expected rent across contract tenants with cent rounding.
 5. None of the target `(tenant_id, target_month)` pairs already has a `completed` rent row in `payments`.
 6. No duplicate `dedupe_key` exists in `zelle_events`.
 

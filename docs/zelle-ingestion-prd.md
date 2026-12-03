@@ -42,9 +42,9 @@ v1 must handle all five Zelle patterns observed in the portfolio:
 
 | Pattern | Example | v1 Behavior |
 | --- | --- | --- |
-| **1-to-1 full rent** | Tenant sends exact monthly rent under their known Zelle name | **Auto-post** if payer matches one active tenant, category is `rent`, amount matches expected rent, and target month is unpaid. |
+| **1-to-1 full rent** | Tenant sends exact monthly rent under their known Zelle name | **Auto-post** if payer matches one active tenant, category is `rent`, amount is within $1 of expected rent, and target month is unpaid. |
 | **Third-party payer alias** | Parent, spouse, or guarantor pays under a different name | Queued on first sighting. Landlord picks the tenant and checks "Remember payer alias." Future matching payments auto-post. |
-| **Housemate lump sum (1-to-N)** | One roommate sends combined rent for a shared contract | Queued with a suggested split across the contract's tenants (or auto-posted only if alias is explicitly mapped to the contract and amount equals exact combined rent with all tenants unpaid). Confirm posts one `completed` row per tenant for the target month. |
+| **Housemate lump sum (1-to-N)** | One roommate sends combined rent for a shared contract | Queued with a suggested split across the contract's tenants (or auto-posted only if alias is explicitly mapped to the contract and amount is within $1 of combined rent with all tenants unpaid). Confirm posts one `completed` row per tenant for the target month. |
 | **Multiple partial transfers** | Tenant sends two transfers (e.g., $1,000 + $800) to stay under Zelle daily limits | First transfer stays queued as partial (does not mark the month paid). When additional transfer(s) from the same payer/tenant for the same month bring the combined total to expected rent, landlord can confirm the combined group to mark the month paid (or confirm partial manually). |
 | **Non-rent and personal transfers** | Security deposit, utility share, parking rent, or personal friend transfer | Never auto-checks the rent month grid. Classified into `deposit`, `parking`, `other`, or `ignore`: deposits/other can be logged as `one-time` payments on confirm; `parking` is marked acknowledged in the inbox; `ignore` hides personal transfers without touching `payments`. |
 
@@ -59,7 +59,7 @@ v1 must handle all five Zelle patterns observed in the portfolio:
 
 1. Tenant sends monthly rent via Zelle; Chase emails the landlord; the inbox filter forwards it to Keyturn via Resend Inbound.
 2. Keyturn verifies the webhook signature, fetches the full email, parses Chase fields, classifies the memo as `rent`, resolves the payer to one active production-property tenant, and attributes the target month.
-3. Because every auto-post gate passes (known payer, `rent` category, exact expected rent amount, target month not already paid), Keyturn inserts the `completed` rent row into `payments` and records the event as `auto_posted`.
+3. Because every auto-post gate passes (known payer, `rent` category, amount within $1 of expected rent, target month not already paid), Keyturn inserts the `completed` rent row into `payments` and records the event as `auto_posted`.
 4. The tenant's checkbox on the Payments month grid immediately shows as paid.
 5. In the Zelle Inbox's "Auto-Posted" tab, the landlord can inspect the original email text and click **Undo** if anything was misattributed (which deletes the created `payments` row and returns the event to `needs_review`).
 
@@ -87,7 +87,7 @@ v1 must handle all five Zelle patterns observed in the portfolio:
    - Parsed cleanly with a valid amount > 0 and transaction/message ID.
    - Category is unambiguously `rent`.
    - Payer matches a single known tenant (or explicitly mapped lump-sum contract) with no ambiguity.
-   - Amount matches expected monthly rent (exact match; no tolerance guessing in v1).
+   - Amount is within $1.00 of expected monthly rent (inclusive). Record the amount received.
    - Target `(tenant_id, YYYY-MM)` does not already have a `completed` rent row in `payments`.
    - Never modify `payments.ach_status` (owned by Stripe).
 6. **Auditability and Undo:** Every `zelle_events` row stores extracted fields, raw email plain text, match confidence/reason, processing status, and linked `payment_ids`. Auto-posted events support one-click Undo.
